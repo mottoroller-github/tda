@@ -22,10 +22,10 @@ public class GitRepositoryRevision {
             String branchName,
             Instant indexedAt
     ) {
-        this.id = Objects.requireNonNull(id);
-        this.repositoryId = Objects.requireNonNull(repositoryId);
-        this.commitHash = Objects.requireNonNull(commitHash);
-        this.branchName = Objects.requireNonNull(branchName);
+        this.id = Objects.requireNonNull(id, "Revision ID must not be null");
+        this.repositoryId = Objects.requireNonNull(repositoryId, "Repository ID must not be null");
+        this.commitHash = Objects.requireNonNull(commitHash, "Commit hash must not be null");
+        this.branchName = Objects.requireNonNull(branchName, "Branch name must not be null");
 
         if (branchName.isBlank()) {
             throw new IllegalArgumentException(
@@ -33,7 +33,7 @@ public class GitRepositoryRevision {
             );
         }
 
-        this.indexedAt = Objects.requireNonNull(indexedAt);
+        this.indexedAt = Objects.requireNonNull(indexedAt, "Indexed timestamp must not be null");
     }
 
     public UUID getId() {

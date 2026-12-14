@@ -21,12 +21,12 @@ public class GitRepository {
             Instant createdAt,
             Instant updatedAt
     ) {
-        this.id = Objects.requireNonNull(id);
-        this.cloneUrl = Objects.requireNonNull(cloneUrl);
-        this.displayName = Objects.requireNonNull(displayName);
-        this.defaultBranch = Objects.requireNonNull(defaultBranch);
-        this.createdAt = Objects.requireNonNull(createdAt);
-        this.updatedAt = Objects.requireNonNull(updatedAt);
+        this.id = Objects.requireNonNull(id, "Repository ID must not be null");
+        this.cloneUrl = Objects.requireNonNull(cloneUrl, "Clone URL must not be null");
+        this.displayName = Objects.requireNonNull(displayName, "Display name must not be null");
+        this.defaultBranch = Objects.requireNonNull(defaultBranch, "Default branch must not be null");
+        this.createdAt = Objects.requireNonNull(createdAt, "Creation timestamp must not be null");
+        this.updatedAt = Objects.requireNonNull(updatedAt, "Update timestamp must not be null");
     }
 
     public UUID getId() {

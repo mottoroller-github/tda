@@ -10,6 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.Instant;
+import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -55,5 +56,16 @@ public class RegisterGitRepositoryRevisionUseCase {
         );
 
         return revisionPersistencePort.save(revision);
+    }
+
+    @Transactional(readOnly = true)
+    public Optional<GitRepositoryRevision> findByRepositoryIdAndCommitHash(
+            UUID repositoryId,
+            CommitHash commitHash
+    ) {
+        return revisionPersistencePort.findByRepositoryIdAndCommitHash(
+                repositoryId,
+                commitHash.value()
+        );
     }
 }

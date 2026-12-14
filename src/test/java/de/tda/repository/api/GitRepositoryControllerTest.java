@@ -1,5 +1,6 @@
 package de.tda.repository.api;
 
+import de.tda.indexing.application.IndexRepositoryUseCase;
 import de.tda.repository.application.GetAllGitRepositoriesUseCase;
 import de.tda.repository.application.GetGitRepositoryUseCase;
 import de.tda.repository.application.RegisterGitRepositoryUseCase;
@@ -41,6 +42,8 @@ class GitRepositoryControllerTest {
     @MockitoBean
     private GetAllGitRepositoriesUseCase getAllGitRepositoriesUseCase;
 
+    @MockitoBean
+    private IndexRepositoryUseCase indexRepositoryUseCase;
 
     @Test
     void shouldRegisterRepository() throws Exception {
